@@ -143,9 +143,9 @@ def write_reports(report: dict[str, Any], report_dir: Path, config: dict[str, An
         for issue in report["issues"]:
             writer.writerow({field: issue.get(field, "") for field in ISSUE_FIELDS})
     
-    type_columns = ["field", "origin", "severity", "description"]
+    type_columns = ["field", "origin", "severity", "Tipus_error", "description"]
     unique_types = list(dict.fromkeys(
-        tuple(issue.get(col, "") for col in type_columns)
+        tuple(issue.get(col if col != "Tipus_error" else "rule_id", "") for col in type_columns)
         for issue in report["issues"]
     ))
     unique_types.sort(key=lambda row: row[0])

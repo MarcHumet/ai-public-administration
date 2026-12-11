@@ -5,7 +5,7 @@
 - **Registres parsejats:** 800
 - **Columnes:** 40
 - **SHA-256:** `75951b6527974f7ec6fee272aaa8e1820c0be8a39cc72b1f62c97fec4ee88a50`
-- **Data d'execució (UTC):** 2026-12-11T10:12:53.802770+00:00
+- **Data d'execució (UTC):** 2026-12-11T10:23:04.200721+00:00
 
 ## Resum
 
