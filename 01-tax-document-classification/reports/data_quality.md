@@ -5,7 +5,7 @@
 - **Registres parsejats:** 800
 - **Columnes:** 40
 - **SHA-256:** `75951b6527974f7ec6fee272aaa8e1820c0be8a39cc72b1f62c97fec4ee88a50`
-- **Data d'execució (UTC):** 2026-12-10T15:28:25.753428+00:00
+- **Data d'execució (UTC):** 2026-12-11T10:12:53.802770+00:00
 
 ## Resum
 
@@ -61,33 +61,10 @@
 | ACTUAL_MODEL_FEATURES | NOT_EXECUTED | WARNING | 0 |
 | GENERATOR_PROVENANCE | NOT_EXECUTED | WARNING | 0 |
 
-## Conclusions
-
-- **Estructura i contingut: correctes.** S'han validat 800 registres i 40 columnes. Esquema, identificadors únics, valors obligatoris, valors de camp, distribució de categories i d'idiomes, qualitat del text i absència de duplicats exactes de registre han superat les comprovacions.
-- **Privacitat:** no hi ha coincidències automàtiques de dades personals (0). Això no garanteix l'anonimització; cal revisió humana.
-- **Estat global FAIL, causat per `ERROR_EVIDENCE`** (996 incidències): hi ha 684 errors intencionats corroborats, però les 5.112 incidències inesperades (sobretot `APPROXIMATE_DUPLICATES`, 4.540) indiquen que el generador a partir de plantilles produeix textos massa semblants o errors declarats no evidenciats. Cal revisar-ho abans d'entrenar.
-- **Avisos a revisar:**
-  - Duplicats de text exactes (248) i aproximats (4.540): risc de sobreajust i de fuita entre particions.
-  - Coherència temporal (64), monetària (24) i de representació (54).
-  - Revisió lingüística (290 registres), que requereix revisió humana.
-- **Controls no executats (11):** ground truth, particions, fuita entre particions, nivells de qualitat, compatibilitat de pagaments i adjunts, coherència territorial i d'estat de cobrament, característiques reals del model i procedència del generador. Falten dades o catàlegs d'entrada; no són fallades del dataset.
-- **Conclusió:** el dataset és utilitzable per a exploració, però **no apte per entrenar ni avaluar** fins resoldre `ERROR_EVIDENCE`, reduir duplicats i generar ground truth i particions.
-
-## Propostes de següents passos
-
-1. **Resoldre `ERROR_EVIDENCE`:** revisar `validation_issues.csv`, separar errors declarats sense evidència d'incidències no declarades, i corregir el generador o les declaracions.
-2. **Reduir duplicats:** augmentar la variabilitat de plantilles i redactar de nou els textos duplicats; fixar un llindar d'acceptació de similitud.
-3. **Corregir incoherències** temporals, monetàries i de representació, o declarar-les com a anomalies intencionades.
-4. **Generar el ground truth** (`expedients_ground_truth.csv`) i verificar-lo amb el control `GROUND_TRUTH`.
-5. **Crear particions** train/validation/test estratificades i agrupades per plantilla, i executar `PARTITION_LEAKAGE`.
-6. **Afegir catàlegs** territorials, d'adjunts i de pagaments, i les metadades de nivell de qualitat, per activar els controls pendents.
-7. **Revisió humana** de la revisió lingüística i de privacitat; registrar-ne el resultat a `docs/privacy_assessment.md`.
-8. **Tornar a executar la validació** fins a obtenir PASS o avisos acceptats, i després passar al notebook `01_data_exploration` i al preprocessament.
-
 ## Limitacions
 
-- Les limitacions següents provenen del text fix de l'informe; la validació d'aquesta execució sí que ha processat 800 expedients.
-- El ground truth i les particions encara no existeixen o no s'han validat.
+- Aquesta branca conté CSV buits d'origen, ground truth i particions; no s'han validat 800 expedients.
+- El generador i els CSV poblats són en una altra branca i no s'han fusionat ni copiat aquí.
 - No hi ha configurat cap catàleg territorial oficial ni cap catàleg de compatibilitat d'adjunts.
 - La detecció per patrons no prova l'anonimització ni el compliment del RGPD; cal revisió humana.
 - La comparació del ground truth i els controls de particions no es poden executar fins que existeixin aquestes dades.

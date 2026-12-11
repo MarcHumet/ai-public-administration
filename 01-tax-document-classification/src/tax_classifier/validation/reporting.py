@@ -133,6 +133,7 @@ def write_reports(report: dict[str, Any], report_dir: Path, config: dict[str, An
     json_path = report_dir / config["report"]["json_filename"]
     markdown_path = report_dir / config["report"]["markdown_filename"]
     issues_path = report_dir / config["report"]["issues_filename"]
+    issue_types_path = report_dir / "valydation_issues_types.csv"
 
     json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     markdown_path.write_text(_markdown_report(report), encoding="utf-8")
@@ -141,7 +142,19 @@ def write_reports(report: dict[str, Any], report_dir: Path, config: dict[str, An
         writer.writeheader()
         for issue in report["issues"]:
             writer.writerow({field: issue.get(field, "") for field in ISSUE_FIELDS})
-    return [json_path, markdown_path, issues_path]
+    
+    type_columns = ["field", "origin", "severity", "description"]
+    unique_types = list(dict.fromkeys(
+        tuple(issue.get(col, "") for col in type_columns)
+        for issue in report["issues"]
+    ))
+    unique_types.sort(key=lambda row: row[0])
+    with issue_types_path.open("w", encoding="utf-8", newline="") as output_file:
+        writer = csv.writer(output_file, lineterminator="\n")
+        writer.writerow(type_columns)
+        writer.writerows(unique_types)
+    
+    return [json_path, markdown_path, issues_path, issue_types_path]
 
 
 def _markdown_report(report: dict[str, Any]) -> str:

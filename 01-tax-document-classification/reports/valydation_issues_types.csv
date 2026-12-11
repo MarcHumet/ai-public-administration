@@ -1,0 +1,14 @@
+field,origin,severity,description
+data_resolucio,EXPECTED_ERROR,WARNING,Resolution predates filing.
+idioma_document,UNVERIFIED_ERROR,INFO,A lightweight lexical language heuristic differs from the declared language; human review is required.
+import_total,EXPECTED_ERROR,WARNING,The reported total differs from its components and is declared as intentional.
+import_total,EXPECTED_ERROR,INFO,Monetary reconciliation is unavailable because a component is missing.
+representacio_acreditada,UNEXPECTED_ERROR,WARNING,Accredited representation is marked for a record whose representation type is Titular.
+text_original,UNEXPECTED_ERROR,WARNING,Document texts exceed the configured similarity threshold; human review is needed.
+text_original,EXPECTED_ERROR,INFO,Document texts exceed the configured similarity threshold; human review is needed.
+text_original,UNVERIFIED_ERROR,WARNING,Document texts exceed the configured similarity threshold; human review is needed.
+text_original,UNEXPECTED_ERROR,WARNING,Normalized document text matches another record; source text is not included in this report.
+text_original,EXPECTED_ERROR,INFO,Normalized document text matches another record; source text is not included in this report.
+text_original,UNEXPECTED_ERROR,ERROR,A mechanically detectable anomaly is present but is not declared in tipus_error.
+text_original,UNVERIFIED_ERROR,WARNING,This declared text alteration cannot be reliably verified by deterministic rules.
+tipus_error,EXPECTED_ERROR,INFO,A declared intentional anomaly has matching machine-checkable evidence.
