@@ -1,0 +1,187 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                 NOTEBOOK SEPARATION - VISUAL SUMMARY                       ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ BEFORE: Original Notebook (16 cells mixed)                                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  01_data_exploration.ipynb (CONFUSING)                                      │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │ 1. Title & Intro                           [EXPLORATION]              │ │
+│  │ 2. Imports & data loading                  [EXPLORATION]              │ │
+│  │ 3. Dataset Structure                       [EXPLORATION]              │ │
+│  │ 4. Column enumeration                      [EXPLORATION]              │ │
+│  │ 5. ❌ Validation Summary                   [QUALITY] ← CONFUSING      │ │
+│  │ 6. ❌ Validation analysis code             [QUALITY] ← CONFUSING      │ │
+│  │ 7. ❌ Issue Types header                   [QUALITY] ← CONFUSING      │ │
+│  │ 8. ❌ Issue breakdown code                 [QUALITY] ← CONFUSING      │ │
+│  │ 9. Data Distribution                       [EXPLORATION]              │ │
+│  │ 10. Distribution analysis                  [EXPLORATION]              │ │
+│  │ 11. ❌ Declared Anomalies                  [QUALITY] ← CONFUSING      │ │
+│  │ 12. ❌ Anomalies analysis code             [QUALITY] ← CONFUSING      │ │
+│  │ 13. ❌ Correlation header                  [QUALITY] ← CONFUSING      │ │
+│  │ 14. ❌ Correlation analysis code           [QUALITY] ← CONFUSING      │ │
+│  │ 15. Conclusions (mixed)                    [MIXED]   ← CONFUSING      │ │
+│  │ 16. Conclusions code (mixed)               [MIXED]   ← CONFUSING      │ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+│  Issues:                                                                     │
+│  ❌ Mixing exploration and quality assessment in one notebook               │
+│  ❌ Users must skip sections to focus on their need                         │
+│  ❌ Hard to maintain and update independently                               │
+│  ❌ Unclear separation of concerns                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                                       │
+                                       │ SEPARATION
+                                       │ APPLIED
+                                       ▼
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ AFTER: Two Focused Notebooks (clear purpose)                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  01_data_exploration.ipynb (8 cells - EXPLORATION)                          │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │ Question: "What data do we have?"                                     │ │
+│  │ ┌──────────────────────────────────────────────────────────────────┐  │ │
+│  │ │ 1. Title & Objective (rewritten)                                 │  │ │
+│  │ │ 2. Imports & data loading                                        │  │ │
+│  │ │                                                                   │  │ │
+│  │ │ SECTION 1: DATASET STRUCTURE                                     │  │ │
+│  │ │ 3. Section header                                                │  │ │
+│  │ │ 4. Column enumeration (40 columns)                               │  │ │
+│  │ │                                                                   │  │ │
+│  │ │ SECTION 2: DATA DISTRIBUTION                                     │  │ │
+│  │ │ 5. Section header                                                │  │ │
+│  │ │ 6. Distribution analysis (category, year, status)                │  │ │
+│  │ │                                                                   │  │ │
+│  │ │ SECTION 3: CONCLUSIONS                                           │  │ │
+│  │ │ 7. Summary (rewritten for exploration focus)                     │  │ │
+│  │ │ 8. Summary statistics code (rewritten)                           │  │ │
+│  │ └──────────────────────────────────────────────────────────────────┘  │ │
+│  │ ✅ Clear focus: Understand data structure and distributions            │ │
+│  │ ✅ Audience: Everyone (starting point)                                 │ │
+│  │ ✅ Output: 800 records, 40 columns, distribution insights              │ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+│  02_data_quality.ipynb (12 cells - QUALITY ASSESSMENT)                      │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │ Question: "What quality issues exist?"                               │ │
+│  │ ┌──────────────────────────────────────────────────────────────────┐  │ │
+│  │ │ 1. Title & Objective (new)                                       │  │ │
+│  │ │ 2. Imports & validation data loading                             │  │ │
+│  │ │                                                                   │  │ │
+│  │ │ SECTION 1: VALIDATION SUMMARY                                    │  │ │
+│  │ │ 3. Section header                                                │  │ │
+│  │ │ 4. Validation overview (6,760 issues)                            │  │ │
+│  │ │                                                                   │  │ │
+│  │ │ SECTION 2: ISSUE TYPES                                           │  │ │
+│  │ │ 5. Section header                                                │  │ │
+│  │ │ 6. Issue breakdown (21 types)                                    │  │ │
+│  │ │                                                                   │  │ │
+│  │ │ SECTION 3: DECLARED ANOMALIES                                    │  │ │
+│  │ │ 7. Section header                                                │  │ │
+│  │ │ 8. tipos_error analysis                                          │  │ │
+│  │ │                                                                   │  │ │
+│  │ │ SECTION 4: CORRELATION                                           │  │ │
+│  │ │ 9. Section header                                                │  │ │
+│  │ │ 10. Declared vs detected comparison                              │  │ │
+│  │ │                                                                   │  │ │
+│  │ │ SECTION 5: SUMMARY & RECOMMENDATIONS                             │  │ │
+│  │ │ 11. Quality insights (new)                                       │  │ │
+│  │ │ 12. Quality metrics code (new)                                   │  │ │
+│  │ └──────────────────────────────────────────────────────────────────┘  │ │
+│  │ ✅ Clear focus: Understand quality issues and patterns                 │ │
+│  │ ✅ Audience: QA, Data Engineers, Data Scientists                       │ │
+│  │ ✅ Output: 6,760 issues, 21 types, priority fields                     │ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║ WORKFLOW & USAGE                                                           ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+  Phase 1: EXPLORE
+  ┌──────────────────────────────┐
+  │ 01_data_exploration.ipynb    │ ← Understand structure & distributions
+  │ Output: Data schema, stats   │
+  └──────────────────────────────┘
+            │
+            ▼
+  Phase 2: ASSESS QUALITY
+  ┌──────────────────────────────┐
+  │ 02_data_quality.ipynb        │ ← Identify quality issues & priorities
+  │ Output: Quality report       │
+  └──────────────────────────────┘
+            │
+            ▼
+  Phase 3: CLEAN
+  ┌──────────────────────────────┐
+  │ 03_data_cleaning.ipynb       │ ← Fix issues based on findings
+  │ Output: Cleaned data         │
+  └──────────────────────────────┘
+            │
+            ▼
+  Phase 4: PROCESS & ANALYZE
+  ┌──────────────────────────────┐
+  │ 04-08: Advanced processing   │ ← NLP, features, models
+  │ Output: ML-ready classifier  │
+  └──────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║ CONTENT MAPPING                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+ORIGINAL (16 cells)
+└─ SPLIT INTO:
+
+   ┌─ 01_data_exploration.ipynb (8 cells) ┐
+   │ Cells 1, 2:    Title & Imports        │
+   │ Cells 3-4:     Structure              │
+   │ Cells 5-6:     Distribution           │
+   │ Cells 7-8:     Conclusions (new)      │
+   └────────────────────────────────────────┘
+
+   ┌─ 02_data_quality.ipynb (12 cells) ───┐
+   │ Cells 1-2:     Title & Imports (new)  │
+   │ Cells 3-4:     Validation             │
+   │ Cells 5-6:     Issue Types            │
+   │ Cells 7-8:     Anomalies              │
+   │ Cells 9-10:    Correlation            │
+   │ Cells 11-12:   Summary (new)          │
+   └────────────────────────────────────────┘
+
+   ┌─ Documentation (5 files) ──────────────┐
+   │ README_NOTEBOOKS.md                   │
+   │ NOTEBOOK_STRUCTURE.md                 │
+   │ NOTEBOOK_SPLIT_DETAILS.md             │
+   │ CELL_MAPPING.txt                      │
+   │ COMPLETION_SUMMARY.md                 │
+   └────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║ KEY STATISTICS                                                             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Dataset:
+  • Records: 800 tax procedures
+  • Features: 40 columns
+  • Validation issues: 6,760 anomalies detected
+  • Issue types: 21 unique combinations
+
+Notebooks:
+  • 01_data_exploration.ipynb: 8 cells, 12.4 KB
+  • 02_data_quality.ipynb: 12 cells, 14.3 KB
+  • Total: 20 cells, 26.7 KB
+
+Documentation:
+  • 5 reference documents created
+  • Complete cell-by-cell mapping
+  • Workflow guides included
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║ STATUS: ✅ COMPLETE & READY FOR USE                                       ║
+╚════════════════════════════════════════════════════════════════════════════╝

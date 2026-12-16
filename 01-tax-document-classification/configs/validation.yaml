@@ -1,0 +1,407 @@
+validation_version: "1.0.0"
+
+paths:
+  dataset: ../data/raw/expedients_tributaris_sintetics.csv
+  ground_truth: ../data/ground_truth/expedients_ground_truth.csv
+  splits:
+    train: ../data/splits/train.csv
+    validation: ../data/splits/validation.csv
+    test: ../data/splits/test.csv
+  generator: ../src/tax_classifier/generate_dataset.py
+  model_config: ../configs/model.yaml
+  reports: ../reports
+
+csv:
+  encoding: utf-8
+  delimiter: ","
+  expected_records: 800
+  expected_columns:
+    - id_expedient
+    - id_registre
+    - id_contribuent
+    - id_expedient_relacionat
+    - data_presentacio
+    - municipi
+    - codi_ine_municipi
+    - exercici_fiscal
+    - canal_entrada
+    - tipus_contribuent
+    - tipus_representacio
+    - representacio_acreditada
+    - idioma_preferent
+    - tribut
+    - id_rebut
+    - import_principal
+    - import_recarrec
+    - import_interessos
+    - import_total
+    - import_reclamat
+    - estat_pagament
+    - fase_recaptacio
+    - nombre_terminis_sollicitats
+    - assumpte
+    - exposicio_fets
+    - peticio
+    - text_original
+    - idioma_document
+    - nombre_adjunts
+    - tipus_adjunts
+    - origen_document
+    - estat_expedient
+    - unitat_assignada
+    - data_resolucio
+    - resultat_resolucio
+    - categoria_real
+    - categories_secundaries
+    - tipus_error
+    - nivell_dificultat
+    - grup_plantilla
+  required_fields:
+    - id_expedient
+    - id_registre
+    - id_contribuent
+    - data_presentacio
+    - municipi
+    - codi_ine_municipi
+    - exercici_fiscal
+    - tribut
+    - import_principal
+    - import_total
+    - categoria_real
+    - text_original
+  legitimate_optional_fields:
+    - id_expedient_relacionat
+    - nombre_terminis_sollicitats
+    - data_resolucio
+    - resultat_resolucio
+    - categories_secundaries
+    - tipus_error
+    - tipus_adjunts
+  intentional_missing_fields:
+    - id_rebut
+    - import_recarrec
+    - import_interessos
+    - import_reclamat
+    - canal_entrada
+    - tipus_representacio
+    - estat_pagament
+    - fase_recaptacio
+  fields:
+    datetime: data_presentacio
+    date: data_resolucio
+    integer:
+      - exercici_fiscal
+      - nombre_terminis_sollicitats
+      - nombre_adjunts
+    boolean:
+      - representacio_acreditada
+    decimal:
+      - import_principal
+      - import_recarrec
+      - import_interessos
+      - import_total
+      - import_reclamat
+  canonical_date_formats:
+    datetime: "%Y-%m-%d %H:%M:%S"
+    date: "%Y-%m-%d"
+  accepted_alternative_date_formats:
+    - "%d/%m/%y"
+    - "%d/%m/%Y"
+    - "%Y/%m/%d"
+
+categories:
+  expected_counts:
+    DEVOLUCIO: 100
+    RECURS: 100
+    FRACCIONAMENT: 100
+    BONIFICACIO: 100
+    DOMICILIACIO: 100
+    ALLEGACIO: 100
+    PRESCRIPCIO: 100
+    CERTIFICAT: 100
+  secondary_separator: ";"
+
+distributions:
+  languages:
+    CA: 440
+    ES: 320
+    MIXT: 40
+  languages_per_category:
+    CA: 55
+    ES: 40
+    MIXT: 5
+  intentional_errors:
+    ORTOGRAFIC: 200
+    VALORS_ABSENTS: 120
+    OCR: 96
+    FORMAT: 80
+    AMBIGUITAT_SEMANTICA: 80
+    INCONSISTENCIES_ADMINISTRATIVES: 64
+    MULTIPLES_INTENCIONS: 64
+    ASSUMPTE_ENGANYOS: 40
+    DUPLICATS_QUASI_DUPLICATS: 32
+    ERRORS_ARITMETICS: 24
+  quality_levels:
+    Neta: 360
+    Lleu: 240
+    Moderada: 160
+    Greu: 40
+
+categorical_values:
+  canal_entrada:
+    - Seu electrònica
+    - Registre presencial
+    - Correu postal
+  tipus_contribuent:
+    - Persona física
+    - Persona jurídica
+  tipus_representacio:
+    - Titular
+    - Representant
+  representacio_acreditada:
+    - "True"
+    - "False"
+  idioma_preferent:
+    - Català
+    - Castellà
+  idioma_document:
+    - CA
+    - ES
+    - MIXT
+  tribut:
+    - IBI
+    - IVTM
+    - IAE
+    - ICIO
+    - IIVTNU
+    - TAXA_RESIDUS
+    - TAXA_GUAL
+    - TAXA_ALTRES
+    - MULTA_TRANSIT
+  estat_pagament:
+    - Pagat
+    - Parcialment pagat
+    - Pendent
+  fase_recaptacio:
+    - Voluntària
+    - Executiva
+  origen_document:
+    - Formulari
+    - PDF
+    - OCR
+  estat_expedient:
+    - Resolt
+    - Pendent de revisió
+  resultat_resolucio:
+    - Estimat
+    - Desestimat
+    - Estimat parcialment
+  nivell_dificultat:
+    - Baix
+    - Mitjà
+    - Alt
+
+administrative_rules:
+  simulated_period:
+    start_year: 2023
+    end_year: 2026
+  fiscal_year_not_after_filing_year: true
+  resolution_after_filing: true
+  pending_status: Pendent de revisió
+  resolved_status: Resolt
+  intentional_anomaly_type: INCONSISTENCIES_ADMINISTRATIVES
+  arithmetic_error_type: ERRORS_ARITMETICS
+  missing_value_error_type: VALORS_ABSENTS
+  format_error_type: FORMAT
+  multiple_intent_error_type: MULTIPLES_INTENCIONS
+  misleading_subject_error_type: ASSUMPTE_ENGANYOS
+  category_tax_compatibility:
+    DEVOLUCIO: [IBI, IVTM, IAE, ICIO, IIVTNU, TAXA_RESIDUS, TAXA_GUAL, TAXA_ALTRES, MULTA_TRANSIT]
+    RECURS: [IBI, IVTM, IAE, ICIO, IIVTNU, TAXA_RESIDUS, TAXA_GUAL, TAXA_ALTRES, MULTA_TRANSIT]
+    FRACCIONAMENT: [IBI, IVTM, IAE, ICIO, IIVTNU, TAXA_RESIDUS, TAXA_GUAL, TAXA_ALTRES, MULTA_TRANSIT]
+    BONIFICACIO: [IBI, IVTM, IAE, ICIO, IIVTNU, TAXA_RESIDUS, TAXA_GUAL, TAXA_ALTRES]
+    DOMICILIACIO: [IBI, IVTM, IAE, ICIO, IIVTNU, TAXA_RESIDUS, TAXA_GUAL, TAXA_ALTRES]
+    ALLEGACIO: [IBI, IVTM, IAE, ICIO, IIVTNU, TAXA_RESIDUS, TAXA_GUAL, TAXA_ALTRES, MULTA_TRANSIT]
+    PRESCRIPCIO: [IBI, IVTM, IAE, ICIO, IIVTNU, TAXA_RESIDUS, TAXA_GUAL, TAXA_ALTRES, MULTA_TRANSIT]
+    CERTIFICAT: [IBI, IVTM, IAE, ICIO, IIVTNU, TAXA_RESIDUS, TAXA_GUAL, TAXA_ALTRES]
+  category_subjects:
+    DEVOLUCIO: "Devolució d'ingressos"
+    RECURS: "Recurs de reposició"
+    FRACCIONAMENT: "Sol·licitud de fraccionament"
+    BONIFICACIO: "Sol·licitud de bonificació"
+    DOMICILIACIO: "Domiciliació bancària"
+    ALLEGACIO: "Presentació d'al·legacions"
+    PRESCRIPCIO: "Prescripció de deute"
+    CERTIFICAT: "Certificat tributari"
+  attachments_compatibility_catalog: null
+  payment_amounts_available: false
+  territorial_catalog:
+    path: null
+    source: null
+    version: null
+
+privacy:
+  block_on_findings: true
+  detectors:
+    email: true
+    dni: true
+    nie: true
+    entity_nif: true
+    iban: true
+    spanish_bank_account: true
+    phone: true
+    passport: true
+    cadastral_reference: true
+    vehicle_registration: true
+    address_context: true
+    coordinate_context: true
+    birth_date_context: true
+    health_context: true
+    personal_name_context: true
+  synthetic_markers:
+    - "^SYN-[0-9]{4}-[0-9]{6}$"
+    - "^REG-SYN-[0-9]{6}$"
+    - "^CONTR-SYN-[0-9]{4}$"
+    - "^REBUT-SYN-[0-9]{6}$"
+    - "^COMPTE-SYN-[0-9]{4,6}$"
+    - "^CAD-SYN-[A-Z0-9-]+$"
+    - "^VEH-SYN-[A-Z0-9-]+$"
+  requires_human_review:
+    - personal names
+    - private addresses
+    - biographical uniqueness
+    - source provenance
+
+duplicates:
+  similarity_threshold: 92.0
+  minimum_text_characters: 30
+  expected_duplicate_rows: 32
+  expected_exact_duplicate_groups: 16
+  normalization_casefold: true
+
+partitions:
+  expected_counts:
+    train: 560
+    validation: 120
+    test: 120
+  expected_per_category:
+    train: 70
+    validation: 15
+    test: 15
+  allowed_predictors:
+    - text_original
+    - assumpte
+  forbidden_predictors:
+    - categoria_real
+    - categories_secundaries
+    - tipus_error
+    - grup_plantilla
+    - nivell_dificultat
+    - unitat_assignada
+    - data_resolucio
+    - resultat_resolucio
+  metadata_available_at_receipt:
+    - text_original
+    - assumpte
+    - data_presentacio
+    - municipi
+    - codi_ine_municipi
+    - exercici_fiscal
+    - canal_entrada
+    - tipus_contribuent
+    - tipus_representacio
+    - representacio_acreditada
+    - idioma_preferent
+    - tribut
+    - import_principal
+    - import_recarrec
+    - import_interessos
+    - import_total
+    - import_reclamat
+    - estat_pagament
+    - fase_recaptacio
+    - nombre_terminis_sollicitats
+    - idioma_document
+    - nombre_adjunts
+    - tipus_adjunts
+    - origen_document
+
+ground_truth:
+  id_field: id_expedient
+  category_field: categoria_real
+  control_metadata_fields:
+    - tipus_error
+    - nivell_dificultat
+    - grup_plantilla
+  allowed_changed_fields:
+    ORTOGRAFIC:
+      - text_original
+      - exposicio_fets
+      - peticio
+    VALORS_ABSENTS:
+      - id_rebut
+      - import_recarrec
+      - import_interessos
+      - import_reclamat
+      - canal_entrada
+      - tipus_representacio
+      - estat_pagament
+      - fase_recaptacio
+    OCR:
+      - text_original
+    FORMAT:
+      - data_presentacio
+      - data_resolucio
+      - import_principal
+      - import_recarrec
+      - import_interessos
+      - import_total
+      - import_reclamat
+    AMBIGUITAT_SEMANTICA:
+      - text_original
+      - exposicio_fets
+      - peticio
+    INCONSISTENCIES_ADMINISTRATIVES:
+      - estat_expedient
+      - data_resolucio
+      - resultat_resolucio
+    MULTIPLES_INTENCIONS:
+      - categories_secundaries
+      - nombre_terminis_sollicitats
+      - text_original
+      - peticio
+    ASSUMPTE_ENGANYOS:
+      - assumpte
+    DUPLICATS_QUASI_DUPLICATS:
+      - assumpte
+      - exposicio_fets
+      - peticio
+      - text_original
+      - grup_plantilla
+    ERRORS_ARITMETICS:
+      - import_total
+
+report:
+  json_filename: data_quality.json
+  markdown_filename: data_quality.md
+  issues_filename: validation_issues.csv
+  required_checks:
+    - CSV_READ
+    - SCHEMA_COLUMNS
+    - RECORD_COUNT
+    - ID_UNIQUENESS
+    - CATEGORY_DISTRIBUTION
+    - PRIVACY_SCAN
+    - GROUND_TRUTH
+    - PARTITION_LEAKAGE
+    - GENERATOR_PROVENANCE
+  logging_level: INFO
+
+tolerances:
+  category_count: 0
+  language_count: 0
+  error_count: 0
+  monetary: "0.01"
+  language_detection_review: 0.0
+  spurious_association_cramers_v: 0.2
+

@@ -1,0 +1,166 @@
+================================================================================
+NOTEBOOK CELL MAPPING - From Original to Split Notebooks
+================================================================================
+
+ORIGINAL: 01_data_exploration.ipynb (16 cells - BEFORE SPLIT)
+├─ Cell 1   [MD] Title: "Data Exploration"
+├─ Cell 2   [CODE] Imports & data loading
+├─ Cell 3   [MD] "## 1. Estructura del Dataset"
+├─ Cell 4   [CODE] Column enumeration (40 columns)
+├─ Cell 5   [MD] "## 2. Validació de Dades"
+├─ Cell 6   [CODE] Validation summary
+├─ Cell 7   [MD] "## 3. Tipus d'Incidències Úniques"
+├─ Cell 8   [CODE] Issue types breakdown
+├─ Cell 9   [MD] "## 4. Distribució de Dades"
+├─ Cell 10  [CODE] Distribution analysis
+├─ Cell 11  [MD] "## 5. Anomalies Declarades"
+├─ Cell 12  [CODE] Declared anomalies analysis
+├─ Cell 13  [MD] "## 6. Correlació Validació vs Declaració"
+├─ Cell 14  [CODE] Correlation analysis
+├─ Cell 15  [MD] "## 7. Conclusions"
+└─ Cell 16  [CODE] Summary conclusions
+
+================================================================================
+NEW: 01_data_exploration.ipynb (8 cells - AFTER SPLIT)
+================================================================================
+
+New Title (rewritten):
+  Title: "Data Exploration: Classificació de Documents Tributaris"
+  Objective: "Exploració inicial de l'estructura i distribució..."
+
+Cell Mapping:
+  Cell 1  [MD] ← ORIGINAL Cell 1 (Title - REWRITTEN)
+  Cell 2  [CODE] ← ORIGINAL Cell 2 (Imports - KEPT)
+  Cell 3  [MD] ← ORIGINAL Cell 3 (Section header: Estructura)
+  Cell 4  [CODE] ← ORIGINAL Cell 4 (Column enumeration)
+  Cell 5  [MD] ← ORIGINAL Cell 9 (Section header: Distribució)
+  Cell 6  [CODE] ← ORIGINAL Cell 10 (Distribution analysis)
+  Cell 7  [MD] ← NEW (Conclusions - REWRITTEN for exploration focus)
+  Cell 8  [CODE] ← NEW (Summary code - REWRITTEN)
+
+Removed Content (moved to 02_data_quality):
+  ✗ ORIGINAL Cells 5-6: "Validació de Dades"
+  ✗ ORIGINAL Cells 7-8: "Tipus d'Incidències"
+  ✗ ORIGINAL Cells 11-12: "Anomalies Declarades"
+  ✗ ORIGINAL Cells 13-14: "Correlació"
+  ✗ ORIGINAL Cells 15-16: "Conclusions" (old version)
+
+================================================================================
+NEW: 02_data_quality.ipynb (12 cells - NEWLY CREATED)
+================================================================================
+
+New Title (created):
+  Title: "Data Quality Assessment: Classificació de Documents Tributaris"
+  Objective: "Validació, detecció d'anomalies..."
+
+Cell Mapping:
+  Cell 1  [MD] ← NEW (Title - NEW for quality assessment)
+  Cell 2  [CODE] ← ORIGINAL Cell 2 (Imports - ADAPTED for validation data)
+  Cell 3  [MD] ← ORIGINAL Cell 5 (Section header: Validació)
+  Cell 4  [CODE] ← ORIGINAL Cell 6 (Validation summary)
+  Cell 5  [MD] ← ORIGINAL Cell 7 (Section header: Issue types)
+  Cell 6  [CODE] ← ORIGINAL Cell 8 (Issue types breakdown)
+  Cell 7  [MD] ← ORIGINAL Cell 11 (Section header: Anomalies)
+  Cell 8  [CODE] ← ORIGINAL Cell 12 (Declared anomalies)
+  Cell 9  [MD] ← ORIGINAL Cell 13 (Section header: Correlation)
+  Cell 10 [CODE] ← ORIGINAL Cell 14 (Correlation analysis)
+  Cell 11 [MD] ← NEW (Summary - REWRITTEN for quality focus)
+  Cell 12 [CODE] ← NEW (Summary code - REWRITTEN)
+
+New Content:
+  ✓ NEW Cell 1: Title & objective for quality assessment
+  ✓ NEW Cell 11: "Summary & Recommendations" (quality-focused)
+  ✓ NEW Cell 12: Quality assessment summary code
+
+================================================================================
+CONTENT DISTRIBUTION
+================================================================================
+
+01_data_exploration.ipynb:
+  Purpose: "What data do we have?"
+  Focus: Structure, distributions, basic statistics
+  Cells: 8 (4 Markdown, 4 Code)
+  Sections: 2 (Estructura + Distribució)
+
+02_data_quality.ipynb:
+  Purpose: "What quality issues exist?"
+  Focus: Validation, anomalies, correlations
+  Cells: 12 (6 Markdown, 6 Code)
+  Sections: 5 (Validació + Issues + Anomalies + Correlation + Summary)
+
+================================================================================
+IMPORTS COMPARISON
+================================================================================
+
+01_data_exploration.ipynb:
+  import pandas as pd
+  import numpy as np
+  import matplotlib.pyplot as plt
+  import seaborn as sns
+  from pathlib import Path
+  from collections import Counter
+  → Focus: visualization capabilities
+  → Data loaded: main dataset only
+
+02_data_quality.ipynb:
+  import pandas as pd
+  import numpy as np
+  from pathlib import Path
+  from collections import Counter
+  → Removed: matplotlib, seaborn (quality focuses on tables)
+  → Data loaded: main + validation_issues + issues_types
+
+================================================================================
+ANALYSIS FOCUS
+================================================================================
+
+01_data_exploration.ipynb:
+  ✓ Understand the dataset schema
+  ✓ See all 40 columns and their values
+  ✓ View distributions across key fields
+  ✓ Get baseline statistics
+  ✓ Understand data coverage
+
+02_data_quality.ipynb:
+  ✓ Review 6,760 detected validation issues
+  ✓ Understand 21 unique issue types
+  ✓ See which fields have most problems
+  ✓ Compare declared vs detected anomalies
+  ✓ Identify cleaning priorities
+
+================================================================================
+EXECUTION ORDER RECOMMENDATION
+================================================================================
+
+Recommended Workflow:
+  1. Run 01_data_exploration.ipynb
+     → Understand what data you have
+     → ~5 min execution
+
+  2. Run 02_data_quality.ipynb
+     → Understand quality gaps
+     → Identify cleaning priorities
+     → ~3 min execution
+
+  3. Run 03_data_cleaning.ipynb
+     → Fix high-priority issues
+     → Validate corrections
+     → ~10 min execution
+
+  4. Continue with preprocessing & modeling
+     → 04_nlp_preprocessing.ipynb
+     → 05_feature_engineering.ipynb
+     → 06_model_training.ipynb
+     → etc.
+
+================================================================================
+FILE SIZES
+================================================================================
+
+01_data_exploration.ipynb: 12.4 KB (8 cells)
+02_data_quality.ipynb: 14.3 KB (12 cells)
+
+Total original: ~27 KB
+Current split: ~27 KB (redistribution, no data loss)
+
+================================================================================
